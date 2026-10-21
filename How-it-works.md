@@ -39,11 +39,14 @@ the scene the craft is in. Into it go:
   there. From Kerbin the full Mun gives a fifty-thousandth of daylight. That is nothing on a screen, so
   when the sun is gone and the sky is dark the light is turned up as an eye turns itself up, far enough
   that a full Mun lights what faces it about as well as the game's flat light did, and it turns cold and
-  silver, because an eye in the dark sees blue best. Jool over Laythe needs no such help.
+  silver, because an eye in the dark sees blue best. Jool over Laythe needs no such help. The brightest of
+  them is handed to every shader (`_NaturalLightWorld`: which way it is; `_NaturalLightWorldLight`: its light as
+  turned up here), and the readout says where it stands ("the Mun's light 0.26, 24° up, bearing 270°"). The
+  Natural Ocean mod lays the Mun's path on the sea from it, as glittering as the sun's.
 * **The least there ever is**, from everywhere, so that a night side is dark and not black.
 
-The planets seen from afar, the insides of cockpits and the crew's portraits are drawn by other cameras
-and keep the game's own light.
+The planets seen from afar are drawn by another camera and keep the game's own light; the insides of
+cockpits and the crew's portraits have light of their own (see "Inside the craft").
 
 ## The sun
 
@@ -362,6 +365,13 @@ start of a frame, three times a second, which costs nothing that could be measur
 **In the editors** the same look is applied at one exposure, with nothing measured and nothing following
 the view, so that a craft looks in the assembly building as it will on the pad.
 
+**The glow begins at what shows as white (2026-10-18).** Unity works the glow out from the light before the eye's
+exposure is put on it, and the threshold was a fixed 1.0: it began at white only with the eye as by day. At night, with the
+eye opened some three stops, lamps and fires that showed white had no glow, and anything far brighter than white threw a
+halo whatever the eye did. Now the threshold is two to the power of minus the exposure: about 1.2 by day (a little less
+glow), about 0.15 at night. Seen at night at the pad with a fuel crash beside it: the young fireball's core blooms as a
+camera's would, the flames brighter against darker smoke.
+
 ## Shadows near the camera
 
 The game draws shadows in four bands of fineness by distance from the camera, out to five kilometres; the
@@ -476,6 +486,101 @@ The shader is packed for the game's OpenGL (a Mac, Linux) and built for Direct3D
 (Direct3D, 2026-10-10) with Natural Weather holding rain, fog and snow: seeing 1.8 km, 150 m and 900 m, the far side
 of the pad grey, the ground lost in fog, the distance white in snow.
 
+**The veil on a round world, and lit from above (2026-10-18).** The veil took the weather as flat (a line's height grew
+by the same amount each metre) and haze thinned over 800 m above its top: from 2 km up in haze, a level line was veiled
+98.5 %, a grey bar from just over level downwards with the clouds behind it (the owner's grey band at cloud height).
+Now a line's height is worked out on the round world (its climb, plus its run squared over twice the world's radius), where
+it enters and leaves the weather is solved exactly, and haze thins over 150 m: from 2 km, 2 % at two degrees up, 7 % level,
+24 % a degree down, 87 % two down, the haze a band along the horizon as from a real aircraft. And from over the top of fog,
+dust or haze the veil adds the sunlight the layer throws back up (by the clouds' own two-stream rule, from the layer's depth
+through it, times the sun's height): sea fog 123 m deep seen from 1.7 km was a flat dark grey plane, and is a lit white-grey
+one. (The rendering chat's veil-round and veil-lit-top.)
+
+## Eclipses (since 0.12.0)
+
+The game takes the sun away behind the world a craft is at (its horizon, with a little fade), and behind
+nothing else. But the Mun goes round Kerbin in the plane of Kerbin's own orbit: every month it passes before
+the sun for somewhere on Kerbin, and every month Kerbin's shadow sweeps over the Mun and every craft near it.
+Until 0.12.0 a craft at the Mun in Kerbin's shadow sat in full sunlight, and Kerbin under the Mun's.
+
+So every frame, for every world but the sun and the one the craft is at, the mod works out how much of the
+sun's disc it covers, seen from the craft: two discs in the sky, each as wide as its radius over its
+distance, and the share of the sun's that the two have in common. The sun's light, and the sky's (which is
+the sun's, scattered), are that much dimmer. Seen from Kerbin's ground the Mun is nine tenths as wide as the
+sun, so its eclipses there are ring-shaped: at most some 83% of the sun covered. Seen from the Mun, Kerbin
+is two and a half times as wide as the sun and hides it wholly.
+
+A world with air lets a little light round its edge, bent in through its sunsets and as red as they are:
+from inside Kerbin's shadow its rim glows copper (about a ten-thousandth of the sunlight), which is why the
+Moon in a lunar eclipse is red. A world without air leaves black. The sun's edge is taken as bright as its
+middle. Sixteen worlds looked at: a few microseconds a frame.
+
+Seen on the pad at noon with the sun held 90% and wholly covered: the ground and the craft dim as they
+should, but the sky Scatterer draws stays blue (see [Limits](Limits)).
+
+## Over cloud (since 0.12.0)
+
+Below a craft flying over a deck of cloud is not the ground but the deck's tops, in the sun as the craft
+is, nothing between: thick cloud throws back some three quarters of the sunlight, white. From an airliner's
+window over an overcast the underside of the wing is nearly as bright as its top. Before 0.12.0 the mod
+lit a craft from below with the ground's colour seen through the air, a green twentieth of the sunlight,
+whatever was in between.
+
+Natural Weather says, where the craft is, how much of the sky each of its three layers of cloud covers and
+how high their tops are. As much of what is below as the layers under the craft cover (one over another),
+the light from below is the tops': three quarters of the sunlight on them, as high as the sun is, a little
+tinted by the sky: half of what is below covered, half of the tops' light. Fog is not counted. Seen at 6,500 m over a held overcast at noon:
+an Aeris 4A's underside from a dull grey to nearly as bright as its top.
+
+## A craft's lamps in fog (since 0.12.0)
+
+A spotlight's beam is not seen in clean air: there is nothing in it to throw the light back. In fog, rain,
+snow or dust the air is full of drops and grains, and the beam stands out as a cone of light, the more the
+thicker the air: a car's headlights in fog, a rover's lamps in a Duna dust storm. By day the sky's light
+drowns it; by night it is plain.
+
+So every lamp that shines one way (the game's spotlights and the rovers' lights) on a craft within half a
+kilometre of the camera shows a beam from its glass along the way it points, as long as its light reaches
+(at most 80 m) and as wide as its cone, as bright as its light, as thick as the air is and as the dark lets
+it show. How thick: how much of the light a metre of air scatters, 3.9 over how far one can see
+(Koschmieder's rule), from the weather's own visibility, against thick fog's 200 m; and falling rain or snow
+through the beam, which the weather's visibility counts only in part. Clean air (some thirty kilometres)
+gives next to nothing, and so does a world without the weather mod. By day a beam keeps a twelfth of its
+strength. Drawn as the floodlights' beams are: a strip from the lamp, turned about its length to face the
+camera, in their picture of a beam seen from the side. Seen with the Crater Crawler's eleven lamps on the
+runway at night in fog. A setting, "Lamps' beams in fog and rain".
+
+## Red lamps on tall buildings (since 0.12.0)
+
+Anything that stands high enough to be in an aircraft's way is marked by night with red lamps at its top (the FAA's
+Advisory Circular 70/7460-1, ICAO's Annex 14): steady red lamps (some 32 candela) at the top corners of a wide building,
+and on a tall one a beacon that flashes red (some 2,000 candela, twenty to forty flashes a minute), as on the Vehicle
+Assembly Building at Kennedy and the masts round its pads. They are among the few colours of a launch site at night,
+beside the floodlights' white.
+
+Each building of the space centre is measured once the scene has settled (its meshes, in its own frame). One that stands
+40 m or more over its own foot gets red lamps at the corners of its roof where the roof is wide, or one at its top where it
+is narrow; from 75 m its top ones flash, thirty times a minute, rising and falling as a lamp's filament does. Lit from dusk
+to dawn with the floodlights. Measured at the space centre: the pad 43 m, the assembly building 119 m (its top flashing),
+the tracking station 41 m. The flag is left out (its cloth's box measured 305 m), and so is anything said to be over
+160 m. A setting, "Red lamps on tall buildings".
+
+## Aeroplanes' lights (since 0.12.0)
+
+By the rules every aircraft flies with (the FAA's 14 CFR 25.1385 to 25.1401): a red light at the left wingtip and a green
+one at the right, each seen from ahead and its own side; a white one at the tail, seen from behind; a red beacon on the
+fuselage that flashes; and white strobes at the wingtips, the brightest lights an aeroplane has, flashing on the runway and
+in the air by day as well as by night (most airliners two quick flashes every second or so). The game's aeroplanes have
+none, and a spaceplane taking off at night was a dark shape with an engine.
+
+So a craft near the camera whose wings (lifting surfaces that are not control surfaces, adding up to at least one and a
+half of the game's wing measure, so not a rocket's fins) span four metres or more is given them: the wingtips are the
+outermost points of its wings either side, across the way its controlling part faces; the tail light is its rearmost
+point; the beacon is on top of it over its centre of mass. Position lights and the beacon by night; the strobes whenever it
+flies or rolls faster than 3 m/s, two flashes of a twentieth of a second a fifth apart every 1.2 s, each lighting the wing
+round it for that long (a cheap lamp, 9 m). A position light is not seen through the craft from its far side. A setting,
+"Aeroplanes' lights".
+
 ## Rays
 
 The light from all round is worked out as if the craft stood alone on a plain. Beside a hangar wall, in a
@@ -527,8 +632,43 @@ windows along twenty metres of it.)
 ## Inside the craft
 
 The game lights a cockpit, and the crew's portraits, with its flat grey and with lamps of fixed strength,
-whatever is outside. Here the cockpit gets six tenths of the light outside (from no side in particular) in
-place of the grey, and its lamps are turned down to four tenths when it is dark outside.
+whatever is outside, and with a sun of its own that it turns with the real one, so that it shines in at the
+windows from the right side, with the cockpit's own walls throwing its shadows. Until 0.12 this mod gave the
+inside six tenths of the light all round outside, from no side in particular, in place of the grey. Since 0.12
+the cabin is lit from its windows.
+
+**The windows.** When a craft is flown, each kind of cockpit in it is looked at once, from where its crew's
+eyes are, in about two thousand directions, to the nearest of its own walls and fittings (on another thread,
+from a copy of its surfaces: about 2 ms on the game's own and 40 to 60 ms on the other, for the Mk1 pod's
+28,000 triangles). Where nothing is met, the way is open: those are the openings through which the game shows
+the outside, glass or none. Neighbouring open ways are one window; the walls met just beside it say how far off
+it is and how big. The Mk1 pod has one window of about 300 cm² 39 cm from the pilot's eye, 6% of the pilot's
+view; the Mk1 Cockpit four, the two side panes about 1,500 cm² each, 17% of the view.
+
+**The light that comes in.** Each window has a lamp of its own just inside it, shining in, of the light outside
+in the ways it looks: blue from a clear sky, grey under an overcast, the planet's colours when it is below,
+nothing from black space, and turning with the craft. It is as strong at the glass as that light is, and fades
+as a window's light fades, as one over the distance squared once past the window's own size (a lamp of that
+strength whose range is √(25·A/π) for a window of area A). What the walls throw back, of the windows' light and
+of the sun's where it stands outside a window (its patch on the inside is so much brighter than the rest that what
+it throws back fills a small cabin), lights everything else from all round: four tenths of what falls on the
+inside is thrown back, again and again. The cabin's own glow is added, all there is at night.
+
+**The game's sun in the cabin** is given the strength and the colour the scene's camera drew the sun with:
+dimmed by the clouds, reddened at sunset, gone below the horizon. The game gave it the real sun's strength
+before the clouds dimmed it, in a white of its own: under an overcast it shone into the cabin in full, eight
+times what reached the craft, and at sunset it was white.
+
+**The cabin's own lamps** are as strong as sunshine on what they light, and a cabin lit by them is lit evenly
+and as brightly as the day outside. Electric lamps are as strong by day as by night: beside daylight they are
+faint. So where the camera's eye follows the view, in the cockpit's own view they are at four tenths always (as
+they were by night, turned down to see out), and the eye, which reads the cockpit's picture, cabin and window
+together, opens for the dim cabin, as a camera inside one does: its windows go pale, light blue on a clear day
+and white under an overcast. Where the eye is not let follow the view (the camera's eye at 0), and for the
+crew's portraits, which are drawn apart from the picture the eye works on, nothing would make up for a dim
+cabin: there the lamps are all the way up by day and at four tenths in the dark, as before.
+
+What it costs: about 0.07 ms a frame while a cockpit or a portrait is drawn.
 
 A kerbal outside the craft needs nothing: it takes and throws the sun's shadows as parts do (seen by
 taking the same picture with the shadows off and on).
@@ -631,6 +771,15 @@ described above was gone, could not be told from the noise of the measurement (t
 thousandth either way): TUFX's own profile was already doing a glow, and what is added is the curve and
 the darkened creases.
 
+Measured again on 2026-10-17 with Keystone's meter (each mod's own time on the game's main thread, which is what holds
+this Mac up), on the pad: 0.55 thousandths of a second a frame by day and 0.65 at night with the floodlights and the
+runway's lamps on, after two cuts. Method by method (the development build's timer): the light worked out each frame
+0.3 (of which the rays 0.1), its handing to each camera 0.1 to 0.2 (with the cockpits' light, 0.07), the floodlights
+0.1, the runway's lamps 0.05. Until then the floodlights' glare and beams and the runway's 108 glows were turned to
+every camera that drew them: on OpenGL that is two cameras a frame, the near and the far, standing at the same place
+and turned the same way, and the cards were turned twice, 0.25 and 0.40 thousandths of a second a frame. Now they are
+turned once a frame, and not at all for a site or a row the camera has not moved against since: 0.05 and 0.04.
+
 The runway's lamps and the windows' light are found once in a scene: the runway's 108 lamps in 35 to 85
 thousandths of a second, each building's windows in 4 to 55 (the research complex, the largest, 55), when they
 first come on. Drawn, they are a mesh of pools and one of glows for each of the game's ten lamp meshes, one mesh
@@ -640,9 +789,31 @@ and 16.98 thousandths of a second a frame with them, 16.89 and 16.94 without, wh
 measurement (the frame time sat near the display's sixty a second, which can hide small costs). The window light
 was not measured on its own.
 
+The floodlights' model and its two pictures are read once a game, when the first launch site's floodlights are put up
+(the space centre or the pad): 0.44 to 0.53 s (Warm Start's probe, 2026-10-19 and 20), most of it the two pictures of
+2048 (unpacked from their files, their smaller copies made and all of it squeezed into the graphics card's own format, on
+the game's thread). Since 0.12.0 what is made of each picture is kept beside it (`PluginData/kept`, 5.6 MB each) and read
+back while its file is what it was: the model and its pictures in 29 ms, the pictures 14 ms of that (the next start after
+the first, 2026-10-20). If the fixture is ever thrown away and read again in a game, the log says what of it was gone.
+
 The shafts of sunlight, measured the same way at sunrise looking into the sun: 0.7 thousandths of a second
 a frame of 13, and nothing when the sun is not in view. Hardly any of that is the work itself. Each
 change from drawing one picture to drawing another costs about a seventh of a thousandth here, whatever
 the size of the pictures, so the first version, in six steps, cost 1.1, and drawing the shafts out at a
 quarter of the size instead of a half saved nothing at all; what saved a third was doing it in four
 steps. The blacking out of pixels that are not numbers could not be told from no blacking out.
+
+## With Smooth Running
+
+The engines' lamps (the flame's own and the three round it) hang from the model of the engine's part, so that where
+Smooth Running carries the craft on between the game's physics steps they go with it; left loose in the scene they
+would stand behind the flame by up to a step's travel (2026-10-18). The lamps where a flame meets the ground stay on the
+ground.
+
+## The exposure meter's read (2026-10-18)
+
+The camera's eye meters a small copy of the view (up to 96 by 54 points), read back from the graphics card. On the Mac's
+OpenGL, where Unity has no asynchronous read, it was read at the start of a frame three times a second, which still waited
+for whatever the card had left of the last frame. Now it goes through Keystone's read-back in two halves (each read may hold
+64 KB), by Volumetric Explosions' library where that is installed, and the game does not wait; Direct3D and Metal read it
+without waiting as before. With "The camera's eye" at 0 nothing is read at all.

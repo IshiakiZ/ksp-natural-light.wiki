@@ -88,10 +88,11 @@
 * The ground is one colour from below. A white wall beside the craft throws no light on it.
 * The ground's colour is the planet's picture as seen from afar. Near the ground it knows land from water
   but not a launch pad from the grass round it, nor snow on a mountain the picture is too coarse to show.
-* Clouds are a guess: a body with air is taken to throw back a sixth of the sunlight from its air and
-  clouds, whether or not a cloud mod is installed and whatever the weather under the craft.
-* An eclipse by another body (the Mun over Kerbin) dims nothing here (Scatterer's eclipses still dim the
-  sun itself).
+* Clouds are a guess where there is no weather mod: a body with air is taken to throw back a sixth of the
+  sunlight from its air and clouds. With Natural Weather a deck of cloud under the craft lights it from
+  below as its sunlit tops do (since 0.12.0), as much as it covers what is below.
+* An eclipse by another world (the Mun over Kerbin, Kerbin over the Mun) dims the sunlight and the sky's
+  light on everything (since 0.12.0), but not the colour of the sky Scatterer draws, which stays blue.
 * It is the light for the craft being flown. Another craft far away in the same scene gets the same sky
   and ground.
 * **With PlanetShine**, or any other mod that sets the game's ambient light, the two would fight: use one.

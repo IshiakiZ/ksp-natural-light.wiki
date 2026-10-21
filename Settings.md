@@ -12,7 +12,7 @@ engines are lighting and whether the floodlights are on.
 | Ground light | 1 | How strongly the ground, or the planet below, lights what faces it. |
 | Light found by rays | on | Rays are cast from the craft in every direction to find what is round it: the sky then lights it only from where it can be seen, and what the rays find lights it from there. Near the ground only. |
 | Light thrown back | 1 | How strongly what the rays find lights the craft. |
-| Inside the craft too | on | The cockpit, and the crew's portraits, lit by a share of the light outside and by the cabin's own lamps (turned down in the dark), instead of by the game's one flat grey. |
+| Inside the craft too | on | The cockpit, and the crew's portraits, lit from their windows by whatever the windows look at, with the light the walls throw back and the cabin's own lamps, instead of by the game's one flat grey; the game's own sun in the cabin dimmed by the clouds and reddened at sunset as the sun outside is. |
 | Darkest | 0.045 | The least light there ever is. The game's own flat light is 0.24 in air and 0.06 in space, by night as by day: raise this towards that if nights are too dark to fly in. |
 
 **The sun**
@@ -42,6 +42,13 @@ engines are lighting and whether the floodlights are on.
 | How bright | 1 | |
 | Smoke takes the light | on | The game's smoke (an engine's trail, the cloud at a launch) is as bright as the light on it: gold at sunrise, dark at night but for the glow of the flame and the floodlights. By day it is as the game has it. |
 
+**Lamps**
+
+| Setting | Installed as | |
+| --- | --- | --- |
+| Lamps' beams in fog and rain | on | A craft's spotlights show their beams where the air is thick with fog, rain, snow or dust, as a car's headlights do in fog; by night most, by day hardly at all, and not in clean air. |
+| Aeroplanes' lights | on | A winged craft shows what every aeroplane does: red and green lights at its wingtips and a white one at its tail by night, a flashing red beacon on top, and white strobes flashing at the wingtips whenever it rolls or flies, which light the wing round them. |
+
 **Launch sites**
 
 | Setting | Installed as | |
@@ -49,6 +56,7 @@ engines are lighting and whether the floodlights are on.
 | Floodlights by night | on | Four floodlights round every place a craft is rolled out to (xenon searchlights on posts, there by day too, beside a runway rather than on it), lit from dusk to dawn. Off: none, the searchlights themselves included. |
 | How bright | 1 | |
 | Beams in the air | 1 | The floodlights' beams seen in the night air, slanting up over the site and crossing above it. 0: none. |
+| Red lamps on tall buildings | on | By night the space centre's tall buildings carry red lamps at their tops, as anything tall enough to be in an aircraft's way does: steady at the corners of a wide roof, flashing on the tallest. |
 | Runway lamps light the ground | on | The rows of lamps along the runway, and its big lamps at the corners, throw their light on the concrete and the grass round each one, and on whatever stands or rolls past them. They come on with the game's own lamps at dusk. |
 | How bright | 1 | |
 | Light from windows | on | The lit windows of the space centre's buildings throw their light on the ground in front of them. |
