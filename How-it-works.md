@@ -717,8 +717,11 @@ pieces), and a tenth of a second once as the building is entered.
 Nebulae, far galaxies and brighter stars, added to the game's own sky: asked for as "beautiful, gorgeous
 nebulas... but still look like space", so it is mostly black. Seven to nine nebulae, most on the band of
 the galaxy and more towards its heart: glowing gas (red at the heart, teal or blue at the edges, crossed
-by dark lanes), dust lit blue by stars, and one ring left by a dead star; two or three small galaxies well
-off the band; and about five hundred stars brighter than the game's own, in the colours stars have.
+by dark lanes), dust lit blue by stars, and the torn shell of a star that blew up, degrees across as the Veil and the
+Vela remnant are: arcs of thin threads round a ragged rim, brighter on one side, broken where the shell met thinner gas, teal
+and red wound through each other (since 0.13.0: before, a round ring even all the way round with a star at its middle, which
+read as a lens's ghost, a green ring high in the night sky); two or three small galaxies well off the band; and about five
+hundred stars brighter than the game's own, in the colours stars have.
 
 No picture is shipped. Each of the sky's six faces is worked out from noise on its own thread when the
 game starts (1024 by 1024, about a second in all), from a number that can be changed for another sky.
@@ -731,6 +734,119 @@ game's own shaders. The game dims its sky in air by day and when the sun is in v
 dims it when anything bright is; the added faces read back how much the game's own have been dimmed and
 follow. (A glow was laid along the band itself at first. It lay over the game's Milky Way like a haze and
 was taken out.)
+
+## Far worlds and craft as points of light (since 0.13.0)
+
+The game draws every world as a ball, and one smaller than a dot of the screen as nothing: from Kerbin by night Jool,
+Duna and Eve were not in the sky at all, though worlds like them are the brightest things in a real night sky after the
+moon. Now each world too small to show is a point of light as bright as it really is, worked out as an astronomer works
+out a planet's brightness: from its size, from how much of the sun's light it throws back (the mean colour of its own
+picture, as for the light of other worlds: Jool green, Duna pale salmon, Eve violet), from how much of its lit side is
+turned this way, and from how far it is from the sun and from here. In magnitudes, the sun from Kerbin being -26.74:
+from the space centre on the night of the tests Duna was -1.5 and Jool -1.2, brighter than any of the game's stars,
+Ike 1.8, Jool's larger moons 4.4 to 5.2 beside it, Eeloo 8.4 (too faint to see); Eve, near the sun, -2.4 to -2.6.
+
+They are set against the game's own sky, measured as it is drawn: its camera made to draw the whole sky at full
+brightness, a face of a cube at a time, and every star found in it (95,000 dots brighter than all round them). Its
+fourth brightest is taken as of magnitude 0, as the fourth of ours is (Arcturus); its brightest is then -0.3 and its
+fifteenth 0.5. The game's sky has less between its brightest and its faintest than a real one (its brightest is only
+twice its fifteenth, where Sirius is ten times ours), so the worlds are set against its brightest, as an eye looking for
+a planet sets it against the brightest stars near it. The deep sky's added stars are fainter than the game's brightest:
+the measure is the same with it and without.
+
+A point is drawn as a camera sees one: a soft dot about a dot of the screen across (as narrow as it can be and still add
+up to the same light wherever it falls between dots), with a faint glow round it, as a lens and an eye throw one.
+Brighter than the picture can hold, its middle burns out and it looks wider, as bright stars do in photographs; it keeps
+its hue as it does (an eye sees Mars orange though a camera burns its middle white) and goes to white only where it is
+many times over. Nothing is brighter than magnitude -5 as a point: anything brighter in a real sky is a disc.
+
+It is drawn into the game's sky of stars by the camera that draws it, first of all, so whatever is in front hides it: a
+world, the ground, a cloud. It is dimmed with the stars: by the sky's light at dusk and by day (below), with the sun in
+sight, and by the camera's eye when something bright is in view. Low down it is dimmed and reddened by the air it is seen
+through (Kasten and Young's air mass): Eve setting at the space centre, a degree up, was a faint dark red. A world in its
+planet's shadow is dark. As a world grows past a dot or so across (zoomed in, or near: Minmus from Kerbin is 1.6 to 2.4
+dots) its light eases into what the game's own drawing of it shows, a disc as bright as sunlit ground is by day, and by
+three dots the game's drawing has it. (A point as bright as the stars' measure makes it, laid over Minmus, magnitude
+-10.8 from Kerbin, was a dazzle many times its size. A photograph taken for the stars burns the moon out white; the game
+draws its worlds by day's measure whatever the hour.)
+
+Craft too far off for the game to draw are points too, in orbit or in the air: each by how much it shows from the side
+(every part as wide as its widest joint and as long as its joints are apart, a solar panel two square metres more), a grey
+of a third, lit unless the world below is in the way. After sunset a craft in a low orbit catches the sun overhead and
+goes out as it passes into the shadow: the test save's probe of 13 parts, 80 km up and some 200 km off, crossed the
+northern sky at dawn at magnitude 3, a faint moving star, as a small satellite is. Craft near enough to be loaded are the
+game's to draw, and a point only while one is smaller than three dots.
+
+Each point is drawn as two small squares, each with a picture of a dot of a given light (fourteen of them, each twice the
+light of the one before): the one below its light and the one above, weighed between them. Drawn first as rings of coloured
+corners, a point came out 15 to 40% brighter on Direct3D than on OpenGL with the game's anti-aliasing (on the PC, beside
+the same view on OpenGL): there a pixel only partly covered by one of the small triangles at a point's middle takes the colour
+worked out at the pixel's own middle, which can lie past the triangle's tip, where the colours run on above the brightest. A
+picture gives what is in it wherever it is read. (On the Mac's OpenGL the anti-aliasing changed nothing either way.)
+
+Seen in motion (the view turned 3 degrees a second, filmed frame by frame, the motion tool on it): no flicker, jumps or jitter;
+a point's light held to 1.3% from one frame to the next as rings, 0.3% as pictures, the game's stars round it 0.8 to 2.6%.
+It costs 0.07 thousandths of a second a frame with ten points in the sky (the development build's timer, the Mac; 0.16 as
+rings, 0.97 before their corners were worked out once). Each world's colour is read off its picture once in a game, one world
+a frame. Beside Parallax it is read off Parallax's own colour map (`_ColorMap`), which it fills only once it has loaded that
+world's picture (Kerbin's and the Mun's at first); until then `_MainTex` holds Unity's white stand-in, four dots by four,
+which is no picture of the world (read as one, every world was taken as white: found on the PC). So a stand-in is taken as
+no picture, the world is taken meanwhile as it looks without Parallax (the stock worlds' mean colours, read off the
+pictures the game comes with; grey for any other world), and its picture is looked for again every ten seconds. The same
+colour lights what a world shines on (moonlight). Not drawn in the map view (the map has its own marks) nor in the
+tracking station.
+
+The idea is Distant Object Enhancement's (CC BY 4.0: TheDarkBadger, MOARdV and others): far worlds and craft as points of
+light. It is worked out anew here, with the brightness from the physics in place of its tuned curves; none of its code is
+used.
+
+## The stars at dusk (since 0.13.0)
+
+The game hides its stars in air until the sun is some 25 degrees below the horizon and then lets them out within a
+degree or two: its fade by the hour is multiplied by the air's pressure in the wrong units, and comes to about 130 at the
+space centre where it means about 0.2. And at night in air it keeps them at two fifths of their brightness, as if the air
+took more than two magnitudes of their light, where clean air takes a quarter of one overhead.
+
+Here they come out as a real sky's do. An eye sees stars to magnitude -2 at sunset, 0 with the sun 3 degrees down, 2 at
+6, 3.5 at 9, 4.5 at 12, 5.5 at 15 and 6.5 at 18, and a real sky has 4 stars brighter than 0, 48 brighter than 2, about
+300 than 3.5, 900 than 4.5 and 2,800 than 5.5. So at each height of the sun the game's sky is dimmed until as many of its
+stars are brighter than the faintest it shows at night (taken from the census above). By count and not by brightness,
+because the game's sky has less between its brightest and its faintest than a real one: dimmed by the sky's light as a real
+sky is, nearly all of its stars went out together (7 in a view that had 187 at night, with the sun 12 degrees down).
+Counted in one view from the hill west of the space centre, the sun held at each height: 3 stars at 3 degrees down, 2 at
+6, 13 at 9, 39 at 12, 81 at 15, 215 at 18. Thinner air lights the sky less and lets them out sooner (Duna), thicker later
+(Eve). At night they are as bright as the air lets them be: on the hill, 3.4 km up, two and a half times the light the
+game gave them, some six times at sea level. The sun in sight still dims them as the game does, and the camera's eye when
+anything bright is; out of air the game's own is left (it dims them only for the sun in sight). The deep sky and the far
+lights follow.
+
+## Visors that mirror the world (since 0.13.0)
+
+A visor is a curved mirror with the world in it, as every photograph of anyone in a spacesuit shows: the ground and its
+horizon, the craft beside them, the sun, whoever holds the camera. The game draws its visors' glass with Unity's shader for
+real materials ("Standard (Specular setup)", see-through), which mirrors whatever a reflection probe round it holds. The
+game's only probe sits on its camera, is off unless its graphics settings turn reflections on, and then holds the ground and
+the planets against one flat colour for the sky. So the visor showed nothing of where the kerbal was.
+
+Now a probe of the mod's own sits round the head of the kerbal outside nearest the camera (within 60 m, and only while their
+visor shows on the screen at ten dots or more), and what it holds is drawn from that head as a cube of six pictures, each laid
+in three passes, as the game draws its own view: the sky of stars, then the worlds far off, then the scene round about (craft,
+ground, other kerbals), the kerbal's own body left out. Drawn as light past white, as the game's near camera draws with TUFX,
+so that the camera's eye stops it down with the rest of the picture (drawn into a picture of nought to one, at first, the
+sunlit Mun was white in it). The glass mirrors it as the game's shader works out, by the angle: a tenth or so of it straight
+on, nearly all at a glance. Through the clear visor, over a lit face, that is faint, as it is through real clear glass; the
+dark sun visor (lowered from the kerbal's menu) shows it plainly: on the Mun, the grey ground and its horizon across the gold
+below the sun, as in the photographs from the Moon. Nothing new on Direct3D: the game's own shader does the mirroring.
+
+Drawn a face every other frame while the kerbal moves (the cube is fixed in the world, not to the camera, so only their moving
+changes it) and a face every eighth frame while they stand; drawn without shadows and with the sun alone lit by the pixel (in a
+small curved mirror a shadow is a few dots). Drawn a face every frame with the game's own settings, on the floodlit pad, it
+cost 4 to 8 thousandths of a second a frame; as now, on the Mun walking and on the pad standing, nothing that could be measured
+against the frame's own wander.
+
+The idea, a cube drawn a face at a time from the head in three passes, is TextureReplacerReplaced's (MIT: shaw, then HaArLiNsH
+and others), which gives visors and windows real reflections with a shader of its own; done here with the game's own visor
+shader and a probe.
 
 ## The colour of the ground
 

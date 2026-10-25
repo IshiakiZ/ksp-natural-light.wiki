@@ -33,6 +33,8 @@ engines are lighting and whether the floodlights are on.
 | --- | --- | --- |
 | Light of other worlds | 1 | The sunlight thrown back by every world in the sky. 0: none. |
 | Night eyes | 1 | How far the eye opens up in the dark. At 0 a full Mun gives its true fifty-thousandth of daylight, which is nothing on a screen; at 1 it is enough to fly by, and cold and silver as moonlight looks. |
+| Far worlds as points of light | on | A world too far off for the game to draw is a point of light as bright as it really is: from Kerbin by night Jool and Duna outshine every star. Dimmed and reddened low down, put out by daylight as the stars are; zoomed in, the game's own drawing of the world takes over. |
+| Far craft as points of light | on | Craft too far off to be drawn catch the sun as points of light: after sunset a craft in a low orbit crosses the sky as a moving star and goes out in Kerbin's shadow. With far worlds as points of light only. |
 
 **Engines**
 
@@ -62,6 +64,12 @@ engines are lighting and whether the floodlights are on.
 | Light from windows | on | The lit windows of the space centre's buildings throw their light on the ground in front of them. |
 | How bright | 1 | |
 
+**Kerbals**
+
+| Setting | Installed as | |
+| --- | --- | --- |
+| Visors mirror what is round them | on | A kerbal's visor is a curved mirror with the world in it: the ground, the craft beside them, the sky, the planet below. Drawn from the head of the kerbal nearest the camera. Plainest with the dark sun visor lowered. Off: the visor as the game has it. |
+
 **In the buildings**
 
 | Setting | Installed as | |
@@ -75,6 +83,7 @@ engines are lighting and whether the floodlights are on.
 | Nebulae and a deeper sky | on | Nebulae, a few far galaxies and some hundreds of brighter coloured stars, laid over the game's own sky of stars. |
 | How bright | 1 | |
 | Which sky | 7 | Another number, another sky: different nebulae in different places. |
+| Stars come out at dusk | on | The stars come out as the sky darkens, the brightest a few minutes after sunset and the faintest at full night, and at night are as bright as clean air lets them be. Off: as the game has them (hidden until the sun is far down, and dim all night in air). |
 
 **Film** (done by the TUFX mod; nothing happens where TUFX is not installed, and the page says so)
 
