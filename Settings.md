@@ -5,6 +5,9 @@ on the Natural Light page. The page also says what the light is at the moment: h
 bright and what colour the sky, the ground and the sunlight are, which other world is shining, what the
 engines are lighting and whether the floodlights are on.
 
+With Keystone 0.11.0 the page has a Simple view and an Advanced one, which adds the three marked *Advanced* below (with an
+older Keystone they are on the page with the rest). Each as installed is the light as it was before them.
+
 | Setting | Installed as | |
 | --- | --- | --- |
 | Natural light | on | Off: the game's own light again, all of it. Every part of the mod goes out, the lamps included. |
@@ -93,6 +96,9 @@ engines are lighting and whether the floodlights are on.
 | Contrast and colour | 1 | How strong the film's contrast is. At 1 the colours are left as the light makes them; above 1 colour is added as well, for a stronger look. 0: the film curve alone. |
 | Glow | 1 | The glow round whatever is very bright: a flame, a lamp, sunlight on white paint. 0: the TUFX profile's own, if it has one. |
 | The camera's eye | 1 | The exposure follows the view, as an eye or a camera does. In the dark it opens, slowly, and what could not be seen can be (up to a little over three stops, nine times the light). In the light it closes (though not for the sun itself, which burns out as it does in any photograph). And it opens no further than the brightest thing in view can bear: with a floodlit rocket or a sunlit planet in sight, everything dark stays dark, and the stars fade out. 0: one exposure always. |
+| The eye opens by | 0.45 stops a second | *Advanced*: how fast the camera's eye opens in the dark, 0.05 to 3 stops a second: slowly, as eyes do, coming out of the light |
+| The eye closes by | 3 stops a second | *Advanced*: how fast the camera's eye closes down in the light, 0.3 to 12 stops a second |
+| Opened at most by | 3.2 stops | *Advanced*: how far the camera's eye may open in the dark at the most, 0.5 to 6 stops (3 stops is eight times the light), with the camera's eye at 1 |
 | Grain in the dark | 1 | A picture pushed to see in the dark is a little grainy. It is faint as installed. 0: none. |
 | Creases | 1 | The darkening of creases and of where one thing meets another. 0: none of this mod's. |
 | Lens marks | 1 | Slightly darker corners and a trace of colour fringing towards them. |
